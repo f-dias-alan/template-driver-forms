@@ -1,0 +1,102 @@
+<form #contatoForm="ngForm" (ngSubmit)="enviar(contatoForm)">
+
+  <!-- Nome -->
+  <div>
+    <label>Nome</label>
+
+    <input
+      type="text"
+      name="nome"
+      [(ngModel)]="contato.nome"
+      #nome="ngModel"
+      required
+      minlength="3"
+    >
+
+    <div *ngIf="nome.invalid && nome.touched">
+
+      <small *ngIf="nome.errors?.['required']">
+        Nome obrigatório
+      </small>
+
+      <small *ngIf="nome.errors?.['minlength']">
+        Mínimo de 3 caracteres
+      </small>
+
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label>Email</label>
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="contato.email"
+      #email="ngModel"
+      required
+      email
+    >
+
+    <div *ngIf="email.invalid && email.touched">
+
+      <small *ngIf="email.errors?.['required']">
+        Email obrigatório
+      </small>
+
+      <small *ngIf="email.errors?.['email']">
+        Email inválido
+      </small>
+
+    </div>
+  </div>
+
+  <!-- Assunto -->
+  <div>
+    <label>Assunto</label>
+
+    <input
+      type="text"
+      name="assunto"
+      [(ngModel)]="contato.assunto"
+      #assunto="ngModel"
+      required
+    >
+
+    <div *ngIf="assunto.invalid && assunto.touched">
+      <small>Assunto obrigatório</small>
+    </div>
+  </div>
+
+  <!-- Mensagem -->
+  <div>
+    <label>Mensagem</label>
+
+    <textarea
+      name="mensagem"
+      [(ngModel)]="contato.mensagem"
+      #mensagem="ngModel"
+      required
+      minlength="20"
+    ></textarea>
+
+    <div *ngIf="mensagem.invalid && mensagem.touched">
+
+      <small *ngIf="mensagem.errors?.['required']">
+        Mensagem obrigatória
+      </small>
+
+      <small *ngIf="mensagem.errors?.['minlength']">
+        Mínimo de 20 caracteres
+      </small>
+
+    </div>
+  </div>
+
+  <!-- Botão -->
+  <button type="submit" [disabled]="contatoForm.invalid">
+    Enviar
+  </button>
+
+</form>
